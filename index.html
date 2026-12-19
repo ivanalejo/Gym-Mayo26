@@ -439,6 +439,9 @@
   <button class="nav-btn" data-tab="diet" onclick="switchTab('diet')">
     <span>Dieta</span><div class="nav-dot"></div>
   </button>
+  <button class="nav-btn" data-tab="recipes" onclick="switchTab('recipes')">
+    <span>Recetas</span><div class="nav-dot"></div>
+  </button>
   <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
     <span>Historial</span><div class="nav-dot"></div>
   </button>
@@ -457,99 +460,130 @@ const DAYS = [
   {
     id: 1, name: "Empujes", muscles: "Pecho · Hombro · Tríceps", color: "#5BA4F5",
     exercises: [
-      { name: "Press plano en Multipower", sets: 4, reps: "6-8", rest: "El necesario", notes: "" },
-      { name: "Press militar en Multipower (banco a 60°)", sets: 4, reps: "8-10", rest: "2 min", notes: "" },
-      { name: "Aperturas en máquina o cruces en polea media", sets: 3, reps: "10-12", rest: "1,5 min", notes: "" },
-      { name: "Cruces desde polea baja + Flexiones", sets: 3, reps: "8-10 + flexiones", rest: "1,5 min", notes: "Buscamos el fallo en los cruces y, cuando no podamos hacer más, empezamos con las flexiones" },
-      { name: "Elevaciones laterales en máquina", sets: 3, reps: "10-12", rest: "1,5 min", notes: "Si no hay máquina, con banda elástica · + 1 serie extra con doble descendente: al fallo, bajamos el peso un 20-30% y al fallo sin descanso; volvemos a bajar un 20-30% y último intento al fallo" },
-      { name: "Extensión de tríceps en polea alta con barra V", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
-      { name: "Extensión de tríceps en polea con cuerda tras nuca", sets: 3, reps: "10-12", rest: "1,5 min", notes: "" },
+      { name: "Press declinado con barra", sets: 4, reps: "6-8", rest: "El necesario", notes: "Si no hay banco declinado, press inclinado" },
+      { name: "Press plano con mancuernas", sets: 4, reps: "8-10", rest: "2 min", notes: "" },
+      { name: "Fondos para pecho", sets: 3, reps: "8-12", rest: "1,5 min", notes: "Si hacemos más de 12 con buena técnica, nos lastramos · Si no podemos, 4 series de flexiones al fallo" },
+      { name: "Aperturas en banco inclinado con mancuernas", sets: 3, reps: "10-12", rest: "1,5 min", notes: "" },
+      { name: "Elevaciones laterales a una mano en polea baja", sets: 3, reps: "10-12 c/brazo", rest: "1,5 min", notes: "" },
+      { name: "Press francés con barra Z", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
+      { name: "Extensión de tríceps en polea alta con cuerda", sets: 1, reps: "50", rest: "Micro descansos 1-15 seg", notes: "Peso con el que hagas unas 20 repeticiones; objetivo llegar a 50 con micro descansos de 1-15 seg" },
     ]
   },
   {
     id: 2, name: "Tirones", muscles: "Espalda · Hombro posterior · Bíceps", color: "#B57BF7",
     exercises: [
-      { name: "Dominadas", sets: 4, reps: "6-10", rest: "El necesario", notes: "" },
-      { name: "Remo Gironda agarre cerrado", sets: 4, reps: "8-10", rest: "El necesario", notes: "Codos pegados al cuerpo y tiramos hacia la zona baja del abdomen" },
-      { name: "Remo con mancuerna a una mano", sets: 4, reps: "8-10", rest: "2 min", notes: "" },
-      { name: "Hombro posterior en polea", sets: 3, reps: "10-12", rest: "1,5 min", notes: "Abrimos los brazos llevando los codos hacia atrás y aguantamos 1 seg en el punto de máxima contracción" },
-      { name: "Jalón al pecho agarre cerrado", sets: 3, reps: "10-12", rest: "1,5 min", notes: "+ 1 serie extra con doble descendente: al fallo, bajamos el peso un 20-30% y al fallo sin descanso; volvemos a bajar un 20-30% y último intento al fallo" },
-      { name: "Curl con barra Z de pie", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
-      { name: "Curl bayesian en polea", sets: 3, reps: "10-12 c/brazo", rest: "1,5 min", notes: "" },
+      { name: "Remo en T para dorsal", sets: 4, reps: "6-8", rest: "El necesario", notes: "Si no hay remo en T, remo en punta con barra · Codos pegados al cuerpo, tirando hacia la zona baja del abdomen" },
+      { name: "Jalón al pecho agarre abierto", sets: 4, reps: "8-10", rest: "2 min", notes: "" },
+      { name: "Remo Gironda agarre abierto", sets: 3, reps: "8-10", rest: "1,5 min", notes: "Codos hacia fuera y llevamos el agarre hacia la zona alta del pecho" },
+      { name: "Remo en máquina con pecho apoyado agarre neutro", sets: 3, reps: "10-12", rest: "1,5 min", notes: "Si no hay máquina, remo con mancuernas apoyado en banco · Codos cerca del torso todo el recorrido" },
+      { name: "Pullover en polea alta con cuerda", sets: 3, reps: "10-12", rest: "1,5 min", notes: "Movimiento lento, manteniendo la tensión en el dorsal" },
+      { name: "Curl con barra Z en banco Scott", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
+      { name: "Curl martillo con cuerda en polea", sets: 1, reps: "50", rest: "Micro descansos 1-15 seg", notes: "Peso con el que hagas unas 20 repeticiones; objetivo llegar a 50 con micro descansos de 1-15 seg" },
     ]
   },
   {
     id: 3, name: "Hombro + Abdomen", muscles: "Hombro · Core", color: "#F6AD55",
     exercises: [
-      { name: "Press militar en máquina", sets: 4, reps: "6-8", rest: "El necesario", notes: "Bajamos de forma controlada y con la espalda apoyada todo el movimiento" },
-      { name: "Elevaciones laterales + frontales de pie", sets: 3, reps: "10-12", rest: "1,5 min", notes: "" },
-      { name: "Pájaros con mancuernas", sets: 4, reps: "10-12", rest: "1,5 min", notes: "" },
-      { name: "Press militar sentado con barra corta (agarre estrecho, codos adelantados)", sets: 3, reps: "8-10", rest: "1,5 min", notes: "Codos adelantados, movimiento controlado y sin arquear la zona lumbar" },
-      { name: "Facepull en polea con cuerda", sets: 3, reps: "10-12", rest: "1,5 min", notes: "+ 1 serie extra con doble descendente: al fallo, bajamos el peso un 20-30% y al fallo sin descanso; volvemos a bajar un 20-30% y último intento al fallo" },
-      { name: "Elevaciones de rodillas en silla romana con control", sets: 4, reps: "8-12", rest: "1 min", notes: "" },
-      { name: "Crunch abdominal con peso (disco o mancuerna)", sets: 3, reps: "10-12", rest: "1 min", notes: "" },
+      { name: "Press militar con barra de pie", sets: 4, reps: "6-8", rest: "El necesario", notes: "Abdomen firme, sin arquear la zona lumbar" },
+      { name: "Elevaciones laterales con mancuernas sentado en banco", sets: 3, reps: "10-12", rest: "1,5 min", notes: "" },
+      { name: "Remo al mentón con barra Z", sets: 3, reps: "8-10", rest: "1,5 min", notes: "Subimos controlado sin llevar los codos muy por encima de los hombros" },
+      { name: "Elevaciones frontales en polea", sets: 1, reps: "50", rest: "Micro descansos 1-15 seg", notes: "Peso con el que hagas unas 20 repeticiones; objetivo llegar a 50 con micro descansos de 1-15 seg" },
+      { name: "Elevaciones laterales con mancuernas apoyado en banco inclinado", sets: 3, reps: "10-12", rest: "1,5 min", notes: "" },
+      { name: "Crunch abdominal en polea alta", sets: 4, reps: "8-12", rest: "1 min", notes: "Peso que permita flexionar el tronco sin tirar con los brazos" },
+      { name: "Crunch en banco declinado con disco", sets: 3, reps: "10-12", rest: "1 min", notes: "Si no hay banco, en el suelo · Disco sobre el pecho, controlando subida y bajada" },
     ]
   },
   {
     id: 4, name: "Pierna", muscles: "Cuádriceps · Glúteo · Femoral · Gemelo", color: "#4FC66A",
     exercises: [
-      { name: "Sentadilla en Multipower", sets: 4, reps: "6-8", rest: "El necesario", notes: "Máxima profundidad que permita tu movilidad, con control en todo el recorrido" },
-      { name: "Prensa horizontal o prensa de placas bilateral", sets: 4, reps: "8-10", rest: "El necesario", notes: "" },
-      { name: "Extensión de cuádriceps en máquina", sets: 3, reps: "10-12", rest: "1,5 min", notes: "Apretamos 1 seg en el punto de máxima contracción y controlamos la bajada" },
-      { name: "Femoral sentado en máquina", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
-      { name: "Hip Thrust en máquina", sets: 3, reps: "8-10", rest: "1,5 min", notes: "Si no hay máquina, en Multipower · Apretamos fuerte el glúteo arriba sin hiperextender la zona lumbar" },
-      { name: "Femoral tumbado en máquina", sets: 3, reps: "10-12", rest: "1,5 min", notes: "+ 1 serie extra con doble descendente: al fallo, bajamos el peso un 20-30% y al fallo sin descanso; volvemos a bajar un 20-30% y último intento al fallo" },
-      { name: "Gemelo de pie en Multipower o prensa + Gemelo sin peso en escalón", sets: 3, reps: "10-12 + fallo", rest: "1,5 min", notes: "Fase de estiramiento muy lenta; al terminar cada serie, gemelo sin peso hasta el fallo" },
+      { name: "Hack squat en máquina", sets: 4, reps: "6-8", rest: "El necesario", notes: "Si no hay máquina hack, sentadilla libre con barra" },
+      { name: "Peso muerto rumano con barra", sets: 4, reps: "8-10", rest: "El necesario", notes: "Si no estás cómodo, con mancuerna · Negativa controlada y espalda neutra" },
+      { name: "Zancadas estáticas con mancuernas", sets: 3, reps: "8-10 c/pierna", rest: "1,5 min", notes: "Primero una pierna y luego la otra" },
+      { name: "Prensa inclinada pies abajo y estrechos", sets: 3, reps: "8-10", rest: "1,5 min", notes: "Recorrido completo, énfasis en cuádriceps" },
+      { name: "Femoral tumbado a una pierna en máquina", sets: 3, reps: "8-10 c/pierna", rest: "1,5 min", notes: "" },
+      { name: "Hiperextensiones en banco romano enfocadas a glúteo", sets: 3, reps: "10-12", rest: "1,5 min", notes: "Movimiento desde la cadera, apretando fuerte el glúteo al terminar" },
+      { name: "Abductor en máquina", sets: 1, reps: "50", rest: "Micro descansos 1-15 seg", notes: "Peso con el que hagas unas 20 repeticiones; objetivo llegar a 50 con micro descansos de 1-15 seg" },
+      { name: "Gemelo de pie a una pierna con mancuerna en escalón", sets: 4, reps: "10-12 c/pierna", rest: "1,5 min", notes: "Bajada controlada y estiramiento completo en cada repetición" },
     ]
   },
   {
     id: 5, name: "Brazo + Abdomen", muscles: "Bíceps · Tríceps · Core", color: "#F56565",
     exercises: [
-      { name: "Curl inclinado con mancuernas", sets: 3, reps: "8-10", rest: "1,5 min", notes: "Banco a 45-60° y codos atrás" },
-      { name: "Curl araña en polea", sets: 3, reps: "10-12", rest: "1,5 min", notes: "+ 1 serie extra con doble descendente: al fallo, bajamos el peso un 20-30% y al fallo sin descanso; volvemos a bajar un 20-30% y último intento al fallo" },
-      { name: "Curl martillo con mancuernas", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
-      { name: "Press cerrado en Multipower", sets: 4, reps: "6-8", rest: "1,5-2 min", notes: "+ 1 serie extra con doble descendente: al fallo, bajamos el peso un 20-30% y al fallo sin descanso; volvemos a bajar un 20-30% y último intento al fallo" },
-      { name: "Tríceps katana en polea", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
-      { name: "Press francés neutro a una mano con mancuerna", sets: 3, reps: "10-12 c/brazo", rest: "1,5 min", notes: "" },
+      { name: "Curl con barra recta de pie", sets: 4, reps: "6-8", rest: "1,5-2 min", notes: "" },
+      { name: "Curl unilateral en polea alta", sets: 3, reps: "10-12 c/brazo", rest: "1,5 min", notes: "Brazo a la altura del hombro, sin mover el codo" },
+      { name: "Curl predicador en máquina", sets: 1, reps: "50", rest: "Micro descansos 1-15 seg", notes: "Si no hay máquina predicador, otra máquina de bíceps · Peso con el que hagas unas 20 repeticiones; objetivo llegar a 50 con micro descansos de 1-15 seg" },
+      { name: "Extensión de tríceps en polea alta a una mano agarre neutro", sets: 3, reps: "8-10 c/brazo", rest: "1,5 min", notes: "" },
+      { name: "Extensión de tríceps con mancuerna a dos manos sobre la cabeza", sets: 3, reps: "8-10", rest: "1,5 min", notes: "" },
+      { name: "Tríceps en máquina", sets: 1, reps: "50", rest: "Micro descansos 1-15 seg", notes: "Si no hay máquina, extensión en polea alta con barra recta · Peso con el que hagas unas 20 repeticiones; objetivo llegar a 50 con micro descansos de 1-15 seg" },
       { name: "Circuito abdomen (x3 rondas)", sets: 3, reps: "15-20 / 15-20 / 10-12 por lado", rest: "1 min entre rondas", notes: "3 ejercicios seguidos sin descanso: 1) Crunch inverso 15-20 · 2) Elevaciones de piernas 15-20 (si no podemos, elevamos rodillas) · 3) Giros rusos 10-12 por lado (podemos coger un disco). Descansa 1 min y repite x3" },
     ]
   },
 ];
 
-const C1_PAN = { label: "Comida 1", items: ["60g pan", "50g jamón serrano", "Tomate natural triturado", "1 yogur de proteína"] };
-const C1_CEREAL = { label: "Comida 1", items: ["40g Chocapic", "200ml bebida vegetal (<30 kcal/100ml)", "30g proteína en polvo"] };
-const C2_FAJITA = { label: "Comida 2", items: ["2 panes de fajita", "100g fiambre de pavo o pollo", "2 lonchas de queso havarti light", "1 pieza de fruta"] };
-const C2_LACON = { label: "Comida 2", items: ["60g pan", "100g lacón", "1 pieza de fruta"] };
-const C3_PATATA = { label: "Comida 3", items: ["400g patata o 200g ñoquis", "100g aguacate", "200g pechuga de pollo", "1 yogur de proteína"] };
-const C3_PASTA = { label: "Comida 3", items: ["90g pasta normal en crudo", "Verdura a tu gusto", "2 huevos", "1 yogur (tamaño normal) o 1 pieza de fruta"] };
-const C3_ARROZ_HUEVO = { label: "Comida 3", items: ["90g arroz en crudo", "3 huevos a tu gusto", "Verdura a tu gusto", "1 pieza de fruta"] };
-const C4_LOMO = { label: "Comida 4", items: ["60g pan", "100g lomo embuchado o 150g fiambre muslito de pollo", "1 pieza de fruta"], notes: "El muslito de pollo lo hay en muchos súper, también en Mercadona" };
-const C4_BATIDO = { label: "Comida 4", items: ["500g queso fresco batido", "1 plátano", "1 cucharada grande de crema de cacahuete"] };
-const C5_BURGOS = { label: "Comida 5", items: ["100g queso de Burgos", "150g hamburguesa de pollo de carnicería", "60g arroz en crudo", "100g aguacate", "1 pieza de fruta"], notes: "Puedes usar una bolsita de arroz congelado de Mercadona de 160g" };
-const C5_PIZZA = { label: "Comida 5", items: ["1 base de pizza de Mercadona", "2 latas de atún al natural o en escabeche", "2 lonchas de queso havarti light", "2 cucharadas de tomate frito sin azúcar añadido", "1 pieza de fruta"] };
+const C1_HUEVOS = { label: "Comida 1", items: ["60g pan", "2 huevos", "1 pieza de fruta"] };
+const C1_CEREAL = { label: "Comida 1", items: ["60g corn flakes", "200ml leche desnatada", "30g proteína en polvo", "1 pieza de fruta"] };
+const C2_GUACA = { label: "Comida 2", items: ["60g pan", "100g fiambre de pavo o pollo", "1 cucharada grande de guacamole", "1 pieza de fruta"], notes: "Guacamole congelado en cubitos de ~30g: saca uno la noche anterior" };
+const C2_SALMON = { label: "Comida 2", items: ["60g pan", "40g salmón ahumado", "Queso de untar light", "1 yogur de proteína"] };
+const C3_PATATA = { label: "Comida 3", items: ["400g patata", "200g pechuga de pollo", "Ketchup light", "1 pieza de fruta"], notes: "Patatas congeladas de bolsa al air fryer · La pechuga también vale en hamburguesa de carnicería o fitness" };
+const C3_PASTA = { label: "Comida 3", items: ["90g pasta normal en crudo", "200g lomo adobado", "1 cucharada grande de tomate frito sin azúcar", "1 pieza de fruta"] };
+const C4_DOBLE = { label: "Comida 4", items: ["Opción A: 100g queso de proteína o 50g havarti light + 60g pan + 1 pieza de fruta", "Opción B: 500g queso fresco batido + 1 cucharada grande de crema de cacahuete + 1 plátano"], notes: "Al queso le puedes echar un poco de mermelada light" };
+const C4_JAMON = { label: "Comida 4", items: ["60g pan", "50g jamón serrano", "Tomate natural triturado"] };
+const C5_TORTILLA = { label: "Comida 5", items: ["Tortilla de 3 huevos", "2 panes de fajita", "1 pieza de fruta"], notes: "Dentro de la tortilla lo que quieras: verdura, zanahoria, tomate, pimiento, cebolla…" };
 const C5_LIBRE = { label: "Comida 5", items: ["Comida libre", "Máx. 1200 kcal"], notes: "Lo ideal es que lleve algo de proteína", free: true };
+const c3Arroz = g => ({ label: "Comida 3", items: [g + "g arroz en crudo", "3 huevos", "Ketchup light", "1 pieza de fruta"] });
 
 const DIET = {
-  0: { name: "Domingo", meals: [C1_PAN, C2_FAJITA, C3_ARROZ_HUEVO, C4_LOMO, C5_LIBRE] },
-  1: { name: "Lunes", meals: [C1_PAN, C2_FAJITA, C3_PATATA, C4_LOMO, C5_BURGOS] },
-  2: { name: "Martes", meals: [C1_CEREAL, C2_LACON, C3_PASTA, C4_BATIDO, C5_PIZZA] },
-  3: { name: "Miércoles", meals: [C1_PAN, C2_FAJITA,
-    { label: "Comida 3", items: ["90g arroz en crudo", "200g carne roja", "1 pieza de fruta"] },
-    C4_LOMO, C5_BURGOS] },
-  4: { name: "Jueves", meals: [C1_CEREAL, C2_LACON, C3_PATATA, C4_BATIDO,
-    { label: "Comida 5", items: ["250g puré o crema de verduras", "200g carne roja", "300g patata", "1 pieza de fruta"] }] },
-  5: { name: "Viernes", meals: [C1_PAN, C2_FAJITA, C3_PASTA, C4_LOMO, C5_PIZZA] },
-  6: { name: "Sábado", meals: [C1_CEREAL, C2_LACON, C3_ARROZ_HUEVO, C4_BATIDO, C5_LIBRE] },
+  0: { name: "Domingo", meals: [C1_HUEVOS, C2_GUACA,
+    { label: "Comida 3", items: ["100g arroz en crudo", "200g filetes de pollo", "100g guacamole o aguacate", "1 pieza de fruta"] },
+    C4_DOBLE, C5_LIBRE] },
+  1: { name: "Lunes", meals: [C1_HUEVOS, C2_GUACA, C3_PATATA, C4_DOBLE,
+    { label: "Comida 5", items: ["200g ternera", "300g patata", "Verdura a tu gusto", "1 pieza de fruta"] }] },
+  2: { name: "Martes", meals: [C1_CEREAL, C2_SALMON, C3_PASTA, C4_JAMON, C5_TORTILLA] },
+  3: { name: "Miércoles", meals: [C1_HUEVOS, C2_GUACA, c3Arroz(90), C4_DOBLE,
+    { label: "Comida 5", items: ["200g carne picada", "350g patata", "Verdura a tu gusto", "1 pieza de fruta"] }] },
+  4: { name: "Jueves", meals: [C1_CEREAL, C2_SALMON, C3_PASTA, C4_JAMON, C5_TORTILLA] },
+  5: { name: "Viernes", meals: [C1_HUEVOS, C2_GUACA, C3_PATATA, C4_DOBLE,
+    { label: "Comida 5", items: ["1 pizza comprada de menos de 1000 kcal", "1 pieza de fruta"] }] },
+  6: { name: "Sábado", meals: [C1_CEREAL, C2_SALMON, c3Arroz(100), C4_JAMON, C5_LIBRE] },
 };
 
 const DIET_NOTES = [
-  "Tienes 2 toques de spray de aceite para las comidas y otro para las cenas",
-  "Con comidas o cenas puedes usar ketchup light, 1 cucharada de tomate frito sin azúcar añadido o 1 cucharada de salsa de soja",
-  "Si pasas hambre por la noche: 30g de caseína con un dedo de bebida vegetal (queda como un pudin), un rato después de cualquier cena",
-  "Café o té con edulcorante y un chorrito de leche desnatada o bebida vegetal muy baja en kcal",
+  "Tienes 2 toques de spray de aceite para cada comida de mediodía y otros 2 para cada cena",
+  "En ensaladas o verdura, como mucho 1 cucharada pequeña de aceite de oliva",
+  "Lo que hagas a la plancha, sin aceite",
+  "Puedes completar cualquier comida o cena con verdura",
+  "Puedes usar gelatinas light, especias y vinagre de manzana o de vino",
+  "Café o té permitidos",
   "Refrescos light permitidos",
-  "Bebe al menos 2 litros de agua al día (es una referencia: no te obligues a beber, pero oblígate a tener el hábito)",
-  "Usa sal normal",
+  "Bebe al menos 2 litros de agua al día",
+];
+
+const PATATAS_AF = "Patatas congeladas al air fryer a 200 °C unos 15-18 min, removiendo a mitad (mira también el paquete)";
+const RECIPES = [
+  { id: "revueltos", title: "Tostada con huevos revueltos al micro", time: "3 min", slots: [[0,0],[1,0],[3,0],[5,0]],
+    steps: ["Bate los 2 huevos con sal y pimienta en un bol apto para micro, con un toque de spray para que no se peguen", "1 min a máxima potencia, remueve con un tenedor y 20-30 seg más hasta que cuajen. No te pases: siguen haciéndose fuera", "Tuesta los 60 g de pan y pon los huevos encima. La fruta, aparte"] },
+  { id: "sandwich", title: "Sándwich de tortilla francesa", time: "5 min", slots: [[0,0],[1,0],[3,0],[5,0]],
+    steps: ["Bate los 2 huevos con sal y orégano", "Sartén a fuego medio con 1 toque de spray, echa el huevo y dóblalo cuando cuaje", "Tuesta el pan y mete la tortilla dentro. La fruta, aparte"] },
+  { id: "pollo-af", title: "Pollo y patatas al air fryer", time: "20 min", slots: [[1,2],[5,2]],
+    steps: ["Corta los 200 g de pechuga en bocados con tijeras. Sal, pimentón, ajo en polvo y 1-2 toques de spray; mézclalo", "Mete los 400 g de patatas congeladas solas a 200 °C durante 6 min", "Añade el pollo y sigue 12 min más a 200 °C, removiendo a mitad. Las patatas hacen 18 min en total y el pollo 12: acaba todo a la vez", "Con ketchup light. La fruta de postre"] },
+  { id: "pollo-sofrito", title: "Pollo salteado con sofrito", time: "15 min", slots: [[1,2],[5,2]],
+    steps: [PATATAS_AF + " (400 g)", "Mientras, plancha con 1-2 toques de spray y los 200 g de pechuga en bocados, 6-7 min", "Añade un puñado de sofrito congelado, ajo en polvo, pimentón y sal; 3-4 min más", "Con ketchup light. La fruta de postre"] },
+  { id: "pasta-lomo", title: "Pasta con lomo adobado y sofrito", time: "12 min", slots: [[2,2],[4,2]],
+    steps: ["Cuece los 90 g de pasta el tiempo del paquete", "Mientras, plancha con 1 toque de spray: el lomo adobado en tiras 4-5 min", "Añade un puñado de sofrito, 3 min, y al final la cucharada de tomate frito", "Mezcla con la pasta escurrida. La fruta de postre"] },
+  { id: "arroz-wok", title: "Arroz frito tipo wok", time: "10 min", slots: [[3,2],[6,2]],
+    steps: ["Ten el arroz ya cocido (90 g en crudo el miércoles, 100 g el sábado). Si es de la víspera y está frío, queda mejor", "Plancha con 1-2 toques de spray, un puñado de sofrito 3 min y añade el arroz 2-3 min", "Aparta el arroz a un lado, echa los 3 huevos batidos, revuélvelos y mézclalo todo", "Un chorrito de salsa de soja al final (ya sala, no añadas más sal). La fruta de postre"] },
+  { id: "cubana", title: "Arroz a la cubana rápido", time: "10 min", slots: [[3,2],[6,2]],
+    steps: ["Arroz cocido (90 g en crudo el miércoles, 100 g el sábado)", "Plancha con 1 toque de spray y los 3 huevos. Tapa la sartén para que cuaje la clara sin más aceite", "Emplata arroz, huevos y ketchup light. La fruta de postre"] },
+  { id: "burrito", title: "Bowl tipo burrito", time: "15 min", slots: [[0,2]],
+    steps: ["Cuece los 100 g de arroz", "Corta los 200 g de filetes de pollo en tiras con sal, pimentón y ajo en polvo. Plancha con 1-2 toques de spray, 6-7 min", "Bowl: arroz abajo, pollo encima y el guacamole por arriba. La fruta de postre"] },
+  { id: "bowl-queso", title: "Bowl de queso batido", time: "2 min", slots: [[0,3],[1,3],[3,3],[5,3]],
+    steps: ["Para la opción B: los 500 g de queso fresco batido en un bowl", "Encima el plátano en rodajas, la cucharada de crema de cacahuete y un hilo de mermelada light"] },
+  { id: "ternera", title: "Ternera a la plancha con sofrito", time: "15 min", slots: [[1,4]],
+    steps: [PATATAS_AF + " (300 g)", "Sartén muy caliente con 1 toque de spray. Los 200 g de ternera con sal y pimienta, 2-3 min por lado", "En la misma sartén, un puñado de sofrito 3-4 min: es tu verdura. La fruta de postre"] },
+  { id: "picada", title: "Carne picada con sofrito y patatas", time: "15 min", slots: [[3,4]],
+    steps: [PATATAS_AF + " (350 g)", "Dora los 200 g de carne picada en la sartén sin aceite, 5-6 min, deshaciéndola con la espátula", "Añade un puñado de sofrito, ajo en polvo, pimentón y sal; 3-4 min más. La fruta de postre"] },
+  { id: "wraps", title: "Wraps de tortilla con sofrito", time: "8 min", slots: [[2,4],[4,4]],
+    steps: ["Bate los 3 huevos con sal", "Plancha con 1 toque de spray, un puñado de sofrito 2-3 min y echa el huevo encima; cuaja 3-4 min y dale la vuelta", "Corta la tortilla en dos tiras, calienta las 2 fajitas 20 seg en el micro o en la sartén y enróllala dentro. La fruta de postre"] },
 ];
 
 const MONTHS = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
@@ -997,6 +1031,13 @@ function renderDiet() {
     if (meal.notes) {
       card.appendChild(h("div", { style: { marginTop: "10px", fontSize: "12px", color: "var(--text-3)", borderTop: "1px solid var(--outline)", paddingTop: "10px" } }, meal.notes));
     }
+    const mi = dietData.meals.indexOf(meal);
+    const recs = RECIPES.filter(r => r.slots.some(([d, m]) => d === state.dietDay && m === mi));
+    if (recs.length) {
+      const rr = h("div", { style: { marginTop: "10px", display: "flex", flexWrap: "wrap", gap: "6px" } });
+      recs.forEach(r => rr.appendChild(h("button", { class: "chip", onclick: () => { setState({ tab: "recipes", recipeDay: state.dietDay, recipeOpen: r.id }); document.getElementById("scroll-area").scrollTop = 0; } }, "Receta: " + r.title)));
+      card.appendChild(rr);
+    }
     wrap.appendChild(card);
   });
 
@@ -1007,6 +1048,38 @@ function renderDiet() {
     notesCard.appendChild(h("div", { style: { fontSize: "14px", color: "var(--text-2)", padding: "2px 0" } }, "· " + n));
   });
   wrap.appendChild(notesCard);
+  return wrap;
+}
+
+// ── Recipes ──
+function renderRecipes() {
+  const wrap = h("div", {});
+  wrap.appendChild(h("div", { class: "page-title" }, "Recetas"));
+  const todayDow = new Date().getDay();
+  const day = state.recipeDay ?? todayDow;
+  const chipRow = h("div", { class: "chip-row" });
+  chipRow.appendChild(h("button", { class: "chip" + (day === -1 ? " active" : ""), onclick: () => setState({ recipeDay: -1 }) }, "Todas"));
+  for (let d = 0; d < 7; d++) {
+    const isTd = d === todayDow;
+    chipRow.appendChild(h("button", { class: "chip" + (d === day ? " active" : isTd ? " today" : ""), onclick: () => setState({ recipeDay: d }) }, DOW_SHORT[d] + (isTd ? " ·" : "")));
+  }
+  wrap.appendChild(chipRow);
+  wrap.appendChild(h("div", { class: "page-sub" }, day === -1 ? "Todas las recetas" : DIET[day].name + (day === todayDow ? " · Hoy" : "")));
+  const list = day === -1 ? RECIPES.map(r => ({ r, m: r.slots[0][1] }))
+    : RECIPES.map(r => { const s = r.slots.find(([d]) => d === day); return s ? { r, m: s[1] } : null; }).filter(Boolean);
+  list.sort((a, b) => a.m - b.m);
+  if (!list.length) wrap.appendChild(h("div", { class: "card" }, "Hoy todo es solo montar: no hay recetas."));
+  list.forEach(({ r, m }) => {
+    const open = state.recipeOpen === r.id;
+    const card = h("div", { class: "card card-accent", style: { borderLeftColor: open ? "var(--primary)" : "var(--outline-2)", cursor: "pointer" }, onclick: () => setState({ recipeOpen: open ? null : r.id }) });
+    const days = [...new Set(r.slots.map(([d]) => DOW_SHORT[d]))].join(" · ");
+    card.appendChild(h("div", { style: { fontSize: "12px", fontWeight: 600, letterSpacing: "0.5px", textTransform: "uppercase", color: "var(--primary)", marginBottom: "4px" } }, "Comida " + (m + 1) + " · " + r.time));
+    card.appendChild(h("div", { style: { fontSize: "16px", fontWeight: 600, color: "var(--text-1)" } }, r.title));
+    card.appendChild(h("div", { style: { fontSize: "12px", color: "var(--text-3)", marginTop: "2px" } }, days));
+    if (open) r.steps.forEach((st, i) => card.appendChild(h("div", { style: { fontSize: "15px", color: "var(--text-1)", padding: "6px 0 0", display: "flex", gap: "8px" } },
+      h("span", { style: { color: "var(--primary)", fontWeight: 600, flexShrink: 0 } }, (i + 1) + "."), document.createTextNode(st))));
+    wrap.appendChild(card);
+  });
   return wrap;
 }
 
@@ -1194,6 +1267,7 @@ function render() {
   switch (state.tab) {
     case "workout": view = renderWorkout(); break;
     case "diet":    view = renderDiet();    break;
+    case "recipes": view = renderRecipes(); break;
     case "history": view = renderHistory(); break;
     case "calendar": view = renderCalendar(); break;
     default: view = renderWorkout();
